@@ -49,10 +49,10 @@
   #flap .face{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%)}
   #flap .front{background:linear-gradient(180deg,#232220 0%,#0f0f0f 100%)}
   #flap .edge{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--gold-grad);transform:translateY(3px)}
-  #flap .back{background:linear-gradient(0deg,#141311,#1d1b18);transform:rotateX(180deg)}
-  #flap .back::before{content:"";position:absolute;inset:0;clip-path:polygon(4% 0,96% 0,50% 88%);
+  #flap .back{background:linear-gradient(0deg,#141311,#1d1b18);transform:rotateX(180deg);clip-path:polygon(50% 0,100% 100%,0 100%)}
+  #flap .back::before{content:"";position:absolute;inset:0;clip-path:polygon(50% 12%,96% 100%,4% 100%);
     background:repeating-linear-gradient(45deg,rgba(0,0,0,.10) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(0,0,0,.10) 0 2px,transparent 2px 14px),
-               linear-gradient(180deg,#b48f4b 0%,#8a6a32 60%,#5c4520 100%)}
+               linear-gradient(0deg,#b48f4b 0%,#8a6a32 60%,#5c4520 100%)}
   #flap .shadeF,#flap .shadeB{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
   #pocketShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,0) 45%);opacity:0;pointer-events:none}
   #flap .logoWrap{position:absolute;left:0;right:0;top:18px}
