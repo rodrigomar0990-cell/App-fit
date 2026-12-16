@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saludo de fiestas – Animación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+  /* ====== COLORES (edítalos aquí) ====== */
+  :root{
+    --gold:#c9a45c;
+    --gold-light:#efd9a0;
+    --gold-dark:#8a6a2c;
+    --gold-grad:linear-gradient(180deg,#f6e3ad 0%,#d4b06a 45%,#a8823e 100%);
+    --ivory:#ece4d3;
+    --serif:'Bodoni Moda',Didot,serif;
+    --caps:'Tenor Sans',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center}
+
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;transform-origin:center;flex:none;
+    background:
+      radial-gradient(ellipse 70% 35% at 50% 45%, rgba(201,164,92,.14), transparent 70%),
+      radial-gradient(ellipse 60% 30% at 75% 10%, rgba(241,220,164,.08), transparent 70%),
+      linear-gradient(180deg,#050505 0%,#110f0d 50%,#050505 100%);}
+  .bokeh{position:absolute;border-radius:50%;filter:blur(3px);background:radial-gradient(circle,#f6e3ad,rgba(201,164,92,0) 70%)}
+  .bg-logo{position:absolute;left:50%;top:60px;width:900px;margin-left:-450px;filter:blur(8px);opacity:.14}
+
+  /* Sobre */
+  #scene{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:1500px;perspective-origin:50% 44%}
+  .env{position:absolute;left:90px;width:900px;height:620px}
+  #envBack{background:linear-gradient(180deg,#0d0c0b,#1b1916);border-radius:10px;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 60px rgba(201,164,92,.10)}
+  /* forro interior dorado, como los sobres de lujo */
+  #envBack::before{content:"";position:absolute;left:18px;right:18px;top:16px;height:62%;border-radius:4px;
+    background:linear-gradient(115deg,rgba(255,240,200,0) 30%,rgba(255,240,200,.22) 48%,rgba(255,240,200,0) 66%),
+               linear-gradient(180deg,#5c4520 0%,#b48f4b 45%,#7a5c2a 100%)}
+  #envBack::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 35%)}
+  #envFront{background:linear-gradient(170deg,#1e1d1b 0%,#0c0c0c 100%);border-radius:0 0 10px 10px;
+    clip-path:polygon(0 0,50% 42%,100% 0,100% 100%,0 100%)}
+  #envFront::before,#envFront::after{content:"";position:absolute;inset:0}
+  #envFront::before{background:linear-gradient(35deg,transparent 49.7%,rgba(201,164,92,.4) 50%,transparent 50.4%)}
+  #envFront::after{background:linear-gradient(-35deg,transparent 49.7%,rgba(201,164,92,.4) 50%,transparent 50.4%)}
+  .giftLabel{position:absolute;left:0;right:0;bottom:48px;text-align:center;font-family:var(--caps);font-size:30px;letter-spacing:.5em;color:var(--gold);text-indent:.5em}
+  #flap{height:280px;transform-origin:50% 0;transform-style:preserve-3d}
+  #flap .face{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%)}
+  #flap .front{background:linear-gradient(180deg,#232220 0%,#0f0f0f 100%)}
+  #flap .edge{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--gold-grad);transform:translateY(3px)}
+  #flap .back{background:linear-gradient(0deg,#141311,#1d1b18);transform:rotateX(180deg);clip-path:polygon(50% 0,100% 100%,0 100%)}
+  #flap .back::before{content:"";position:absolute;inset:0;clip-path:polygon(50% 12%,96% 100%,4% 100%);
+    background:linear-gradient(115deg,rgba(255,240,200,0) 30%,rgba(255,240,200,.22) 48%,rgba(255,240,200,0) 66%),
+               linear-gradient(0deg,#b48f4b 0%,#8a6a32 60%,#5c4520 100%)}
+  #flap .shadeF,#flap .shadeB{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+  #pocketShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,0) 45%);opacity:0;pointer-events:none}
+  #flap .logoWrap{position:absolute;left:0;right:0;top:18px}
+  #flap .logoWrap img{width:215px;margin:0 auto}
+  .logoImg{display:block;filter:drop-shadow(0 0 10px rgba(241,220,164,.2))}
+  #bow{position:absolute;width:270px;height:auto;left:405px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.65)) drop-shadow(0 0 16px rgba(241,220,164,.14))}
+  .ig{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px;font-family:var(--caps);font-size:24px;letter-spacing:.18em;color:#b39a6a}
+  .ig svg{width:28px;height:28px}
+
+  /* Tarjeta tipo certificado */
+  #card{position:absolute;left:130px;width:820px;height:1550px;border-radius:18px;
+    background:linear-gradient(175deg,#1a1815 0%,#0b0b0a 55%,#12100e 100%);
+    box-shadow:0 40px 90px rgba(0,0,0,.8),0 0 0 1.5px rgba(201,164,92,.7),0 0 80px rgba(201,164,92,.12);overflow:hidden;transform-origin:50% 0}
+  #card .frame{position:absolute;inset:22px;border:1px solid rgba(201,164,92,.38);border-radius:8px;pointer-events:none;z-index:3}
+  #card .inner{position:relative;z-index:2;text-align:center}
+  .cardLogo{width:360px;margin:64px auto 0}
+  .caps{font-family:var(--caps);text-transform:uppercase;color:var(--gold);letter-spacing:.45em;text-indent:.45em}
+  .ruled{display:flex;align-items:center;justify-content:center;gap:26px}
+  .ruled::before,.ruled::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .ruled::after{transform:scaleX(-1)}
+  .tagline{font-size:22px;margin-top:6px}
+  /* Foto que se funde con el negro (sin cortes) */
+  .photo{position:relative;height:640px;margin-top:-70px;background-size:cover;background-position:center 55%;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.08) 8%,rgba(0,0,0,.3) 16%,rgba(0,0,0,.65) 25%,rgba(0,0,0,.9) 33%,#000 40%,#000 50%,rgba(0,0,0,.85) 58%,rgba(0,0,0,.6) 66%,rgba(0,0,0,.35) 75%,rgba(0,0,0,.15) 85%,rgba(0,0,0,.04) 93%,transparent 100%);
+            mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.08) 8%,rgba(0,0,0,.3) 16%,rgba(0,0,0,.65) 25%,rgba(0,0,0,.9) 33%,#000 40%,#000 50%,rgba(0,0,0,.85) 58%,rgba(0,0,0,.6) 66%,rgba(0,0,0,.35) 75%,rgba(0,0,0,.15) 85%,rgba(0,0,0,.04) 93%,transparent 100%)}
+  .tagline{position:relative;z-index:2}
+  .afterPhoto{margin-top:-250px;position:relative}
+  .label{font-size:24px}
+  .title{font-family:var(--serif);font-style:italic;font-weight:400;font-size:104px;line-height:1.02;margin-top:18px;
+    background:linear-gradient(180deg,#fbeec6 0%,#d9b670 55%,#a47e3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .title .h{position:relative;display:inline-block}
+  .title .h::after{content:"";position:absolute;left:var(--hx,.2em);width:var(--hw,.37em);top:var(--hy,.485em);height:3px;border-radius:2px;background:linear-gradient(90deg,#e9cf8f,#d9b670)}
+  .title .h2::after{background:linear-gradient(90deg,#c9a55e,#b8934c)}
+  .title .plus{font-size:.75em;font-style:normal;color:#e3c887;-webkit-text-fill-color:#e3c887;-webkit-text-stroke:2.4px #e3c887;vertical-align:.12em;margin-right:.1em}
+  .orn{display:flex;align-items:center;justify-content:center;gap:16px;margin:34px 0 26px}
+  .orn i{width:150px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .orn i:last-child{transform:scaleX(-1)}
+  .orn b{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold)}
+  .plabel{font-size:20px;color:#b39a6a}
+  .price{font-family:var(--serif);font-weight:400;font-size:138px;line-height:1.05;margin-top:4px;
+    background:linear-gradient(180deg,#fbeec6 0%,#d9b670 55%,#a47e3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .limit{font-family:var(--serif);font-style:italic;font-size:38px;color:var(--ivory);margin-top:16px}
+  .vig{font-size:18px;color:#9a8a6c;margin-top:14px;letter-spacing:.3em;text-indent:.3em}
+  .note{font-family:var(--serif);font-style:italic;font-size:26px;color:#a99878;margin-top:12px}
+  .cta{display:inline-flex;align-items:center;gap:20px;margin-top:40px;position:relative;padding-bottom:16px}
+  .cta svg{width:38px;height:38px}
+  .cta span{font-size:24px;letter-spacing:.32em;color:var(--gold-light)}
+  .cta .ul{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform-origin:50% 50%}
+  #shine{position:absolute;top:-20%;left:0;width:220px;height:140%;z-index:4;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,240,200,.10),transparent);transform:translateX(-400px) rotate(18deg)}
+  /* ====== saludo de fiestas ====== */
+  .year{font-family:var(--serif);font-weight:400;font-size:300px;line-height:1;margin-top:80px;letter-spacing:-4px;
+    background:linear-gradient(180deg,#fff3d0 0%,#e3c27e 45%,#a47e3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 30px rgba(241,220,164,.18))}
+  #card .title{margin-top:50px}
+  .n{-webkit-text-stroke:1.3px #e2c27e}
+  .sub .n{-webkit-text-stroke:1px #d9bd7c}
+  #card .orn{margin:50px 0 40px}
+  .sub{font-family:var(--serif);font-style:italic;font-size:50px;color:#d9bd7c;margin-top:6px}
+  .msg{font-family:var(--serif);font-style:italic;font-size:33px;line-height:1.55;color:var(--ivory);padding:0 70px}
+  .firma{position:relative;display:inline-block;margin-top:64px;padding-bottom:14px;font-family:var(--caps);text-transform:uppercase;font-size:24px;letter-spacing:.32em;text-indent:.32em;color:var(--gold-light)}
+  .firma .ul{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  #glints{position:absolute;inset:0;pointer-events:none}
+  .glint{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;opacity:0;
+    background:radial-gradient(circle,rgba(255,250,230,1) 0 6%,rgba(255,240,200,.5) 10%,transparent 40%),
+      linear-gradient(0deg,transparent 47%,rgba(255,245,215,.9) 50%,transparent 53%),linear-gradient(90deg,transparent 47%,rgba(255,245,215,.9) 50%,transparent 53%);
+    -webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%)}
+  .reveal{opacity:0}
+  #flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,243,209,.7),rgba(201,164,92,.18) 55%,transparent 80%);opacity:0;pointer-events:none}
+  #veil{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+
+  #controls{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:9;font:13px sans-serif}
+  #controls button{border:0;background:#fff;padding:8px 14px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}
+  #card .ig{margin-top:40px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bokehs"></div>
+  <img class="bg-logo" src="logo.png" alt="">
+
+  <div id="scene">
+    <div id="envBack" class="env"></div>
+
+    <div id="card">
+      <div class="frame"></div>
+      <div id="shine"></div>
+      <div class="inner">
+        <img class="logoImg cardLogo" src="logo.png" alt="Logo">
+        <div class="caps ruled tagline reveal r1" data-f="etiqueta"></div>
+        <div class="year" data-f="anio"></div>
+        <div class="title" data-f="titulo"></div>
+        <div class="sub" data-f="subtitulo"></div>
+        <div class="orn reveal r2"><i></i><b></b><i></i></div>
+        <div class="msg reveal r3" data-f="mensaje"></div>
+        <div class="firma reveal r4"><span data-f="firma"></span><i class="ul" id="ctaLine"></i></div>
+        <div class="ig reveal r5"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="#c9a45c" stroke="none"/></svg><span data-f="instagram"></span></div>
+        <div id="glints"></div>
+      </div>
+    </div>
+
+    <div id="envFront" class="env"><div id="pocketShade"></div><div class="giftLabel">FELICES FIESTAS</div></div>
+
+    <div id="flap" class="env">
+      <div class="face back"><div class="shadeB" id="shadeB"></div></div>
+      <div class="edge"></div>
+      <div class="face front"><div class="logoWrap"><img class="logoImg" src="logo.png" alt="Logo"></div><div class="shadeF" id="shadeF"></div></div>
+    </div>
+
+    <img id="bow" src="mono-dorado.png" alt="">
+  </div>
+  <div id="veil"></div>
+  <div id="flash"></div>
+</div>
+
+<div id="controls"><button id="replay">↻ Repetir</button><button id="pause">❚❚ Pausa</button></div>
+
+<script>
+/* ====== TEXTOS (edítalos aquí) ====== */
+const CONFIG = {
+  etiqueta:   'Felices fiestas',
+  anio:       '2027',
+  titulo:     'Feliz <span class="n">N</span>avidad',
+  subtitulo:  '&amp; un próspero Año <span class="n">N</span>uevo',
+  mensaje:    'Gracias por elegirme y confiar en mí este año.<br>Que estas fiestas estén llenas de amor<br>y que el 2027 llegue lleno de luz.',
+  firma:      'Con cariño, Lydia',
+  instagram:  '@lydia.pmu',
+  duracion:   15           // segundos por ciclo
+};
+
+document.querySelectorAll('[data-f]').forEach(el => el.innerHTML = CONFIG[el.dataset.f]);
+/* partículas doradas del fondo */
+(()=>{const b=document.getElementById('bokehs');let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+ for(let i=0;i<34;i++){const d=document.createElement('div');d.className='bokeh';const z=6+r()*34;
+  Object.assign(d.style,{left:r()*1080+'px',top:r()*1920+'px',width:z+'px',height:z+'px',opacity:.15+r()*.5});
+  d.dataset.sp=(.3+r()).toFixed(2);d.dataset.ph=(r()*6).toFixed(2);b.appendChild(d);} })();
+const bokehs=[...document.querySelectorAll('#bokehs .bokeh')];
+const glints=[[215,500,6.0],[560,430,6.9],[650,590,8.1],[300,630,9.3],[470,460,10.4],[610,500,11.6]].map(([x,y,t0])=>{
+  const g=document.createElement('div');g.className='glint';g.style.left=x+'px';g.style.top=y+'px';document.getElementById('glints').appendChild(g);return {g,t0};});
+
+/* Escalar el escenario a la ventana */
+const stage = document.getElementById('stage');
+function fit(){ const s=Math.min(innerWidth/1080, innerHeight/1920); stage.style.transform=`scale(${s})`; }
+addEventListener('resize', fit); fit();
+if (location.search.includes('clean')) document.getElementById('controls').remove();
+
+/* ====== LÍNEA DE TIEMPO ====== */
+const $ = id => document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;      // easeInOutCubic
+const out=x=>1-Math.pow(1-x,3);                          // easeOutCubic
+const back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);} // easeOutBack
+const lerp=(a,b,k)=>a+(b-a)*k;
+
+const ENV_TOP = 880;   // posición vertical del sobre
+const reveals = [...document.querySelectorAll('.reveal')];
+
+function render(T){
+  // pausa para que el moño se desate antes de abrir la solapa
+  const U0=1.15, UD = 0;
+  const t = T<U0 ? T : Math.max(U0, T-UD);
+  // t en segundos dentro del ciclo
+  const float = Math.sin(t*2.2)*8;
+
+  // 1) Entrada del sobre (0 – 0.9s)
+  const kIn = out(seg(t,0,.9));
+  // 4) El sobre baja y desaparece (3.6 – 4.6s)
+  const kDrop = ease(seg(t,3.6,4.6));
+  const envY = ENV_TOP + (1-kIn)*120 + kDrop*900 + float*(1-kDrop);
+  const envOp = kIn*(1-kDrop);
+  const envScale = lerp(.92,1,kIn);
+  for (const id of ['envBack','envFront','flap']){
+    const el=$(id); el.style.top=envY+'px'; el.style.opacity=envOp;
+  }
+  $('envBack').style.transform=$('envFront').style.transform=`scale(${envScale})`;
+
+  // 2) Se abre la solapa (1.3 – 2.2s)
+  // la punta se levanta hacia la cámara, pasa de canto y cae hacia atrás con un pequeño rebote
+  const kFlap = ease(seg(t,1.25,2.25));
+  const settle = Math.sin(Math.PI*seg(t,2.05,2.6))*8;
+  const ang = kFlap*180 - settle;
+  const rad = ang*Math.PI/180;
+  $('shadeF').style.opacity = Math.max(0, .75*Math.sin(Math.min(rad,Math.PI/2)));   // cara de afuera se oscurece al inclinarse
+  $('shadeB').style.opacity = ang>90 ? .65*Math.cos(rad- Math.PI/2) * (ang<180?1:0) + .05 : .7;
+  $('pocketShade').style.opacity = ang<175 ? Math.sin(rad)*.9 : 0;                    // sombra que proyecta la solapa
+  $('flap').style.transform=`scale(${envScale}) rotateX(${ang}deg)`;
+  $('flap').style.zIndex = ang<90 ? 6 : 1;
+  $('envBack').style.zIndex=0; $('envFront').style.zIndex=4;
+
+  // Moño: acompaña al sobre, se desliza un poco al abrir y cae con él
+  // Moño 3D: el nudo va sobre la punta de la solapa; se desata tirando de la cola derecha
+  const B=$('bow'); B.style.top = (envY + lerp(298, 306, kFlap))+'px'; B.style.zIndex = 7; B.style.opacity = envOp;
+  const wob = Math.sin(t*6)*(1-seg(t,0,1.3))*3;
+  B.style.transform=`scale(${lerp(.6,1,back(seg(t,.3,1.1)))}) rotate(${wob}deg)`;
+
+  // 3) La tarjeta sale del sobre (2.2 – 3.4s)  y  4) se centra a pantalla (3.6 – 4.6s)
+  const kRise = ease(seg(t,2.1,3.4));
+  const kCenter = ease(seg(t,3.5,4.6));
+  const cardScale = lerp(.86, 1, kCenter);
+  const insideY = envY + 60;                // escondida dentro del sobre
+  const peekY   = ENV_TOP - 660;            // asomando
+  const finalY  = (1920-1550)/2;            // centrada
+  const cardY = lerp(lerp(insideY, peekY, kRise) + float*(1-kCenter), finalY, kCenter);
+  const c=$('card');
+  c.style.top = cardY+'px';
+  c.style.zIndex = kCenter>.35 ? 8 : 2;     // pasa delante del sobre
+  c.style.opacity = t<1.4?0:1;
+  c.style.transform=`scale(${cardScale})`;
+  // recorta la parte de la tarjeta que quedaría por debajo del sobre
+  const visible = (envY + 600 - cardY) / cardScale;
+  const cut = Math.max(0, 1550 - visible) * (1 - kCenter);
+  c.style.clipPath = `inset(0 0 ${cut}px 0 round 18px)`;
+
+  // 5) Aparecen los detalles en cascada (4.4 – 5.6s)
+  reveals.forEach(el=>{
+    const i = +el.className.match(/r(\d)/)[1];
+    const k = out(seg(t, 4.2 + i*.18, 4.7 + i*.18));
+    el.style.opacity=k; el.style.transform=`translateY(${(1-k)*30}px)`;
+  });
+
+  // línea bajo el WhatsApp que se dibuja y respira; brillo que cruza la tarjeta
+  const kLine = out(seg(t,5.3,6.1));
+  $('ctaLine').style.transform=`scaleX(${kLine})`;
+  $('ctaLine').style.opacity = .6 + .4*Math.sin(t*3);
+  $('shine').style.transform=`translateX(${lerp(-400,1100,ease(seg(t,5.2,6.8)))}px) rotate(18deg)`;
+  glints.forEach(({g,t0})=>{const k=seg(t,t0,t0+.9);const v=Math.sin(Math.PI*k);g.style.opacity=v;g.style.transform=`scale(${.4+v*.8}) rotate(${k*45}deg)`;});
+  bokehs.forEach(d=>{d.style.transform=`translateY(${-((t*d.dataset.sp*18)%60)}px) scale(${.8+.3*Math.sin(t*2*d.dataset.sp+ +d.dataset.ph)})`;});
+
+  // destello suave al centrarse + fundido final para el loop
+  $('flash').style.opacity = Math.sin(Math.PI*seg(t,3.8,4.8))*.22;
+  const D=CONFIG.duracion;
+  $('veil').style.opacity = Math.max(1-seg(T,0,.5), seg(T,D-.6,D));
+}
+
+/* reproducción en vivo */
+let start=performance.now(), paused=false, pausedAt=0;
+function loop(now){ if(!paused){ render(((now-start)/1000)%CONFIG.duracion); } requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+if($('replay')){ $('replay').onclick=()=>{start=performance.now();paused=false;$('pause').textContent='❚❚ Pausa';};
+$('pause').onclick=()=>{ if(paused){start=performance.now()-pausedAt;paused=false;$('pause').textContent='❚❚ Pausa';}
+  else{pausedAt=performance.now()-start;paused=true;$('pause').textContent='▶ Seguir';} }; }
+
+/* para exportar a video cuadro a cuadro */
+window.renderAt = t => { paused=true; render(t); };
+</script>
+</body>
+</html>
