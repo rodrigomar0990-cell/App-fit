@@ -81,7 +81,10 @@
   .label{font-size:24px}
   .title{font-family:var(--serif);font-style:italic;font-weight:400;font-size:104px;line-height:1.02;margin-top:18px;
     background:linear-gradient(180deg,#fbeec6 0%,#d9b670 55%,#a47e3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .title .plus{font-size:.75em;font-style:normal;color:#e3c887;-webkit-text-fill-color:#e3c887;vertical-align:.12em;margin-right:.1em}
+  .title .h{position:relative;display:inline-block}
+  .title .h::after{content:"";position:absolute;left:var(--hx,.2em);width:var(--hw,.37em);top:var(--hy,.485em);height:3px;border-radius:2px;background:linear-gradient(90deg,#e9cf8f,#d9b670)}
+  .title .h2::after{background:linear-gradient(90deg,#c9a55e,#b8934c)}
+  .title .plus{font-size:.75em;font-style:normal;color:#e3c887;-webkit-text-fill-color:#e3c887;-webkit-text-stroke:2.4px #e3c887;vertical-align:.12em;margin-right:.1em}
   .orn{display:flex;align-items:center;justify-content:center;gap:16px;margin:34px 0 26px}
   .orn i{width:150px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
   .orn i:last-child{transform:scaleX(-1)}
@@ -159,7 +162,7 @@
 /* ====== TEXTOS (edítalos aquí) ====== */
 const CONFIG = {
   regalo:      'Promo labios',
-  servicio:    'Hidra Color<br><span class="plus">+</span> Hidralips',
+  servicio:    '<span class="h">H</span>idra Color<br><span class="plus">+</span> <span class="h h2">H</span>idralips',
   precioLabel: 'Precio promo',
   precio:      '$2.500',
   exclusivo:   'Por tiempo limitado',
