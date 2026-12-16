@@ -31,24 +31,34 @@
   .bg-logo{position:absolute;left:50%;top:60px;width:900px;margin-left:-450px;filter:blur(8px);opacity:.14}
 
   /* Sobre */
-  #scene{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:2200px}
+  #scene{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:1500px;perspective-origin:50% 44%}
   .env{position:absolute;left:90px;width:900px;height:620px}
-  #envBack{background:var(--gold-grad);border-radius:10px;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 60px rgba(201,164,92,.12)}
+  #envBack{background:linear-gradient(180deg,#0d0c0b,#1b1916);border-radius:10px;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 60px rgba(201,164,92,.10)}
+  /* forro interior dorado, como los sobres de lujo */
+  #envBack::before{content:"";position:absolute;left:18px;right:18px;top:16px;height:62%;border-radius:4px;
+    background:repeating-linear-gradient(45deg,rgba(0,0,0,.10) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(0,0,0,.10) 0 2px,transparent 2px 14px),
+               linear-gradient(180deg,#5c4520 0%,#b48f4b 45%,#7a5c2a 100%)}
+  #envBack::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 35%)}
   #envFront{background:linear-gradient(170deg,#1e1d1b 0%,#0c0c0c 100%);border-radius:0 0 10px 10px;
-    clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+    clip-path:polygon(0 0,50% 42%,100% 0,100% 100%,0 100%)}
   #envFront::before,#envFront::after{content:"";position:absolute;inset:0}
   #envFront::before{background:linear-gradient(35deg,transparent 49.7%,rgba(201,164,92,.4) 50%,transparent 50.4%)}
   #envFront::after{background:linear-gradient(-35deg,transparent 49.7%,rgba(201,164,92,.4) 50%,transparent 50.4%)}
   .giftLabel{position:absolute;left:0;right:0;bottom:48px;text-align:center;font-family:var(--caps);font-size:30px;letter-spacing:.5em;color:var(--gold);text-indent:.5em}
-  #flap{height:360px;transform-origin:50% 0;transform-style:preserve-3d}
+  #flap{height:280px;transform-origin:50% 0;transform-style:preserve-3d}
   #flap .face{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%)}
   #flap .front{background:linear-gradient(180deg,#232220 0%,#0f0f0f 100%)}
   #flap .edge{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--gold-grad);transform:translateY(3px)}
-  #flap .back{background:linear-gradient(0deg,#a8823e 0%,#f1dca4 100%);transform:rotateX(180deg)}
+  #flap .back{background:linear-gradient(0deg,#141311,#1d1b18);transform:rotateX(180deg)}
+  #flap .back::before{content:"";position:absolute;inset:0;clip-path:polygon(4% 0,96% 0,50% 88%);
+    background:repeating-linear-gradient(45deg,rgba(0,0,0,.10) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(0,0,0,.10) 0 2px,transparent 2px 14px),
+               linear-gradient(180deg,#b48f4b 0%,#8a6a32 60%,#5c4520 100%)}
+  #flap .shadeF,#flap .shadeB{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+  #pocketShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,0) 45%);opacity:0;pointer-events:none}
   #flap .logoWrap{position:absolute;left:0;right:0;top:18px}
   #flap .logoWrap img{width:215px;margin:0 auto}
   .logoImg{display:block;filter:drop-shadow(0 0 10px rgba(241,220,164,.2))}
-  #bow{position:absolute;width:320px;height:auto;left:380px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.65)) drop-shadow(0 0 16px rgba(241,220,164,.14))}
+  #bow{position:absolute;width:270px;height:auto;left:405px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.65)) drop-shadow(0 0 16px rgba(241,220,164,.14))}
 
   /* Tarjeta tipo certificado */
   #card{position:absolute;left:130px;width:820px;height:1550px;border-radius:18px;
@@ -129,12 +139,12 @@
       </div>
     </div>
 
-    <div id="envFront" class="env"><div class="giftLabel">GIFT CARD</div></div>
+    <div id="envFront" class="env"><div id="pocketShade"></div><div class="giftLabel">GIFT CARD</div></div>
 
     <div id="flap" class="env">
-      <div class="face back"></div>
+      <div class="face back"><div class="shadeB" id="shadeB"></div></div>
       <div class="edge"></div>
-      <div class="face front"><div class="logoWrap"><img class="logoImg" src="logo.png" alt="Logo"></div></div>
+      <div class="face front"><div class="logoWrap"><img class="logoImg" src="logo.png" alt="Logo"></div><div class="shadeF" id="shadeF"></div></div>
     </div>
 
     <img id="bow" src="mono-dorado.png" alt="">
@@ -204,14 +214,20 @@ function render(t){
   $('envBack').style.transform=$('envFront').style.transform=`scale(${envScale})`;
 
   // 2) Se abre la solapa (1.3 – 2.2s)
-  const kFlap = ease(seg(t,1.3,2.2));
-  const ang = kFlap*180;
+  // la punta se levanta hacia la cámara, pasa de canto y cae hacia atrás con un pequeño rebote
+  const kFlap = ease(seg(t,1.25,2.25));
+  const settle = Math.sin(Math.PI*seg(t,2.05,2.6))*8;
+  const ang = kFlap*180 - settle;
+  const rad = ang*Math.PI/180;
+  $('shadeF').style.opacity = Math.max(0, .75*Math.sin(Math.min(rad,Math.PI/2)));   // cara de afuera se oscurece al inclinarse
+  $('shadeB').style.opacity = ang>90 ? .65*Math.cos(rad- Math.PI/2) * (ang<180?1:0) + .05 : .7;
+  $('pocketShade').style.opacity = ang<175 ? Math.sin(rad)*.9 : 0;                    // sombra que proyecta la solapa
   $('flap').style.transform=`scale(${envScale}) rotateX(${ang}deg)`;
   $('flap').style.zIndex = ang<90 ? 6 : 1;
   $('envBack').style.zIndex=0; $('envFront').style.zIndex=4;
 
   // Moño: acompaña al sobre, se desliza un poco al abrir y cae con él
-  const bowY = envY + lerp(212, 236, kFlap);
+  const bowY = envY + lerp(298, 306, kFlap);
   $('bow').style.top = bowY+'px';
   $('bow').style.opacity = envOp;
   $('bow').style.zIndex = 7;
