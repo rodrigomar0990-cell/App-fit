@@ -58,7 +58,11 @@
   #flap .logoWrap{position:absolute;left:0;right:0;top:18px}
   #flap .logoWrap img{width:215px;margin:0 auto}
   .logoImg{display:block;filter:drop-shadow(0 0 10px rgba(241,220,164,.2))}
-  #bow{position:absolute;width:270px;height:auto;left:405px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.65)) drop-shadow(0 0 16px rgba(241,220,164,.14))}
+  #bow{position:absolute;width:270px;height:216px;left:405px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.65)) drop-shadow(0 0 16px rgba(241,220,164,.14))}
+  #bow img{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 48%}
+  #bowL{clip-path:inset(0 50% 0 0)} #bowR{clip-path:inset(0 0 0 50%)}
+  .ig{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px;font-family:var(--caps);font-size:24px;letter-spacing:.18em;color:#b39a6a}
+  .ig svg{width:28px;height:28px}
 
   /* Tarjeta tipo certificado */
   #card{position:absolute;left:130px;width:820px;height:1550px;border-radius:18px;
@@ -95,7 +99,7 @@
   .limit{font-family:var(--serif);font-style:italic;font-size:38px;color:var(--ivory);margin-top:16px}
   .vig{font-size:18px;color:#9a8a6c;margin-top:14px;letter-spacing:.3em;text-indent:.3em}
   .note{font-family:var(--serif);font-style:italic;font-size:26px;color:#a99878;margin-top:12px}
-  .cta{display:inline-flex;align-items:center;gap:20px;margin-top:52px;position:relative;padding-bottom:16px}
+  .cta{display:inline-flex;align-items:center;gap:20px;margin-top:40px;position:relative;padding-bottom:16px}
   .cta svg{width:38px;height:38px}
   .cta span{font-size:24px;letter-spacing:.32em;color:var(--gold-light)}
   .cta .ul{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform-origin:50% 50%}
@@ -138,6 +142,7 @@
             <span class="caps" data-f="cta"></span>
             <i class="ul" id="ctaLine"></i>
           </div>
+          <div class="ig reveal r5"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="#c9a45c" stroke="none"/></svg><span data-f="instagram"></span></div>
         </div>
       </div>
     </div>
@@ -150,7 +155,7 @@
       <div class="face front"><div class="logoWrap"><img class="logoImg" src="logo.png" alt="Logo"></div><div class="shadeF" id="shadeF"></div></div>
     </div>
 
-    <img id="bow" src="mono-dorado.png" alt="">
+    <div id="bow"><img id="bowL" src="mono-dorado.png" alt=""><img id="bowR" src="mono-dorado.png" alt=""></div>
   </div>
   <div id="veil"></div>
   <div id="flash"></div>
@@ -170,9 +175,12 @@ const CONFIG = {
   nota:        'Tarjeta personalizada al confirmar',
   cta:         'Solicitala por WhatsApp',
   foto:        'foto.jpg',          // ej: 'foto.jpg' (ruta o URL de la imagen del tratamiento)
-  duracion:    9            // segundos por ciclo
+  instagram:   '@lydia.pmu',
+  desatarMono: true,       // false = el moño queda fijo
+  duracion:    16           // segundos por ciclo
 };
 
+if (location.search.includes('fijo')) { CONFIG.desatarMono=false; CONFIG.duracion-=1; }
 document.querySelectorAll('[data-f]').forEach(el => el.innerHTML = CONFIG[el.dataset.f]);
 /* partículas doradas del fondo */
 (()=>{const b=document.getElementById('bokehs');let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
@@ -200,7 +208,10 @@ const lerp=(a,b,k)=>a+(b-a)*k;
 const ENV_TOP = 880;   // posición vertical del sobre
 const reveals = [...document.querySelectorAll('.reveal')];
 
-function render(t){
+function render(T){
+  // pausa para que el moño se desate antes de abrir la solapa
+  const U0=1.15, UD = CONFIG.desatarMono ? 1.0 : 0;
+  const t = T<U0 ? T : Math.max(U0, T-UD);
   // t en segundos dentro del ciclo
   const float = Math.sin(t*2.2)*8;
 
@@ -231,11 +242,19 @@ function render(t){
 
   // Moño: acompaña al sobre, se desliza un poco al abrir y cae con él
   const bowY = envY + lerp(298, 306, kFlap);
-  $('bow').style.top = bowY+'px';
-  $('bow').style.opacity = envOp;
-  $('bow').style.zIndex = 7;
+  const B=$('bow'); B.style.top = bowY+'px'; B.style.zIndex = 7; B.style.opacity = envOp;
   const wob = Math.sin(t*6)*(1-seg(t,0,1.3))*3;
-  $('bow').style.transform=`scale(${lerp(.6,1,back(seg(t,.3,1.1)))}) rotate(${wob}deg)`;
+  const intro = lerp(.6,1,back(seg(t,.3,1.1)));
+  // el moño se desata: un tirón, las dos mitades se separan y caen
+  const pU = UD ? seg(T,U0,U0+UD) : 0;
+  const tug = Math.sin(Math.PI*seg(pU,0,.3));
+  const e = ease(seg(pU,.22,1)), g = e*e;
+  B.style.transform=`translateY(${-10*tug}px) scale(${intro*(1+.05*tug)}) rotate(${wob}deg)`;
+  // cada mitad se estira hacia afuera y se aplana, como una cinta que se tira de las puntas
+  $('bowL').style.transformOrigin='100% 48%'; $('bowR').style.transformOrigin='0% 48%';
+  $('bowL').style.transform=`translate(${-170*e}px,${150*g}px) rotate(${-10*e}deg) scale(${1+.35*e},${1-.7*e})`;
+  $('bowR').style.transform=`translate(${170*e}px,${150*g}px) rotate(${10*e}deg) scale(${1+.35*e},${1-.7*e})`;
+  $('bowL').style.opacity = $('bowR').style.opacity = UD ? 1-seg(pU,.4,.85) : 1;
 
   // 3) La tarjeta sale del sobre (2.2 – 3.4s)  y  4) se centra a pantalla (3.6 – 4.6s)
   const kRise = ease(seg(t,2.1,3.4));
@@ -272,7 +291,7 @@ function render(t){
   // destello suave al centrarse + fundido final para el loop
   $('flash').style.opacity = Math.sin(Math.PI*seg(t,3.8,4.8))*.22;
   const D=CONFIG.duracion;
-  $('veil').style.opacity = Math.max(1-seg(t,0,.5), seg(t,D-.6,D));
+  $('veil').style.opacity = Math.max(1-seg(T,0,.5), seg(T,D-.6,D));
 }
 
 /* reproducción en vivo */
