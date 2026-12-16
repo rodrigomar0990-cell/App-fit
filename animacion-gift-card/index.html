@@ -59,21 +59,18 @@
   #bow{position:absolute;width:320px;height:auto;left:380px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(241,220,164,.18))}
 
   /* Tarjeta */
-  #card{position:absolute;left:130px;width:820px;height:1420px;border-radius:44px;background:linear-gradient(170deg,#1c1b19 0%,#0b0b0b 60%,#141311 100%);
+  #card{position:absolute;left:130px;width:820px;height:1550px;border-radius:44px;background:linear-gradient(170deg,#1c1b19 0%,#0b0b0b 60%,#141311 100%);
     box-shadow:0 40px 90px rgba(0,0,0,.8),0 0 0 3px rgba(201,164,92,.75),0 0 0 12px rgba(201,164,92,.0),0 0 70px rgba(201,164,92,.18);overflow:hidden;transform-origin:50% 0}
   .cardHead{display:flex;justify-content:space-between;align-items:flex-start;padding:50px 60px 0}
   .cardHead .logoImg{width:320px;margin-top:-30px}
   .cardHead .tag{font-family:Montserrat;font-style:italic;font-size:36px;color:var(--gold);border-bottom:2px solid var(--gold-dark);padding-bottom:10px;margin-top:20px}
-  .hero{position:relative;height:210px;margin-top:0}
-  .photo{position:absolute;left:0;top:0;width:470px;height:210px;
-    background:radial-gradient(circle at 60% 45%,#3a3125 0 26%,transparent 27%),
-               radial-gradient(circle at 40% 70%,#2a2620 0 34%,transparent 35%),
-               linear-gradient(120deg,#1d1c1a,#121212);
-    -webkit-mask-image:linear-gradient(90deg,#000 65%,transparent);mask-image:linear-gradient(90deg,#000 65%,transparent);
+  .hero{position:relative;height:340px;margin-top:20px}
+  .photo{position:absolute;left:0;top:0;width:820px;height:340px;background:#1a1716;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 72%,transparent 100%);
     background-size:cover;background-position:center}
   .photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold-dark);letter-spacing:2px}
   .heroWave{position:absolute;left:0;bottom:-10px;width:420px}
-  .giftIcon{position:absolute;right:90px;top:10px;width:180px;height:180px}
+  .giftIcon{position:absolute;right:40px;top:34px;width:130px;height:130px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
   .pill{margin:20px auto 0;width:max-content;max-width:90%;background:var(--gold-grad);color:#1a1408;
     font-size:44px;font-weight:500;padding:14px 46px;border-radius:60px;box-shadow:0 8px 22px rgba(201,164,92,.3)}
   .title{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:112px;font-weight:600;line-height:1;margin-top:10px;
@@ -165,7 +162,7 @@ const CONFIG = {
   vigencia:    'Válido hasta el 28 de febrero de 2027',
   nota:        'Tarjeta personalizada al confirmar',
   cta:         'Solicitala por WhatsApp',
-  foto:        '',          // ej: 'foto.jpg' (ruta o URL de la imagen del tratamiento)
+  foto:        'foto.jpg',          // ej: 'foto.jpg' (ruta o URL de la imagen del tratamiento)
   duracion:    9            // segundos por ciclo
 };
 
@@ -233,7 +230,7 @@ function render(t){
   const cardScale = lerp(.86, 1, kCenter);
   const insideY = envY + 60;                // escondida dentro del sobre
   const peekY   = ENV_TOP - 660;            // asomando
-  const finalY  = (1920-1420)/2;            // centrada
+  const finalY  = (1920-1550)/2;            // centrada
   const cardY = lerp(lerp(insideY, peekY, kRise) + float*(1-kCenter), finalY, kCenter);
   const c=$('card');
   c.style.top = cardY+'px';
@@ -242,7 +239,7 @@ function render(t){
   c.style.transform=`scale(${cardScale})`;
   // recorta la parte de la tarjeta que quedaría por debajo del sobre
   const visible = (envY + 600 - cardY) / cardScale;
-  const cut = Math.max(0, 1420 - visible) * (1 - kCenter);
+  const cut = Math.max(0, 1550 - visible) * (1 - kCenter);
   c.style.clipPath = `inset(0 0 ${cut}px 0 round 44px)`;
 
   // 5) Aparecen los detalles en cascada (4.4 – 5.6s)
