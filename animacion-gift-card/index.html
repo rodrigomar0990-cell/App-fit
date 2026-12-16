@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Card – Animación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ====== COLORES DE MARCA (edítalos aquí) ====== */
+  :root{
+    --teal:#1aa39a;
+    --teal-dark:#0f7f78;
+    --teal-light:#d9f1ee;
+    --gris:#6b7076;
+    --papel:#fbfbfb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#e9eceb;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif}
+
+  /* Escenario vertical 9:16 (1080x1920) que se escala a la pantalla */
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;transform-origin:center;flex:none;
+    background:
+      radial-gradient(ellipse 60% 30% at 70% 12%, rgba(255,255,255,.95), transparent 70%),
+      radial-gradient(ellipse 50% 25% at 20% 85%, rgba(255,255,255,.8), transparent 70%),
+      linear-gradient(180deg,#e6e9e8 0%,#f3f4f4 45%,#dfe3e2 100%);}
+  /* Fondo desenfocado tipo consultorio */
+  .bokeh{position:absolute;border-radius:50%;filter:blur(40px);opacity:.7}
+  .leaf{position:absolute;left:-60px;top:-40px;width:420px;height:420px;filter:blur(6px);opacity:.75}
+  .wave{position:absolute;right:-80px;bottom:40px;width:700px;opacity:.55}
+  .bg-logo{position:absolute;right:120px;top:190px;font-family:Montserrat;font-weight:500;font-size:70px;letter-spacing:4px;color:#9aa3a3;filter:blur(5px);opacity:.6}
+
+  /* Capas del sobre */
+  #scene{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:2200px}
+  .env{position:absolute;left:90px;width:900px;height:620px}
+  #envBack{background:linear-gradient(180deg,var(--teal) 0%,var(--teal-dark) 100%);border-radius:14px;box-shadow:0 40px 80px rgba(0,0,0,.18)}
+  #envFront{background:linear-gradient(170deg,#ffffff 0%,#f1f2f2 100%);border-radius:0 0 14px 14px;
+    clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+  #envFront::before,#envFront::after{content:"";position:absolute;inset:0}
+  #envFront::before{background:linear-gradient(35deg,transparent 49.6%,rgba(0,0,0,.05) 50%,transparent 50.6%)}
+  #envFront::after{background:linear-gradient(-35deg,transparent 49.6%,rgba(0,0,0,.05) 50%,transparent 50.6%)}
+  .giftLabel{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-family:Montserrat;font-size:40px;letter-spacing:4px;color:var(--gris);font-weight:400}
+  .giftLabel::before,.giftLabel::after{content:"";display:inline-block;width:60px;height:2px;background:#9aa0a5;vertical-align:middle;margin:0 26px}
+  #flap{height:360px;transform-origin:50% 0;transform-style:preserve-3d}
+  #flap .face{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%)}
+  #flap .front{background:linear-gradient(180deg,#ffffff 0%,#f0f1f1 100%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.1))}
+  #flap .back{background:linear-gradient(0deg,var(--teal) 0%,#28b3a9 100%);transform:rotateX(180deg)}
+  #flap .logoWrap{position:absolute;left:0;right:0;top:70px}
+
+  /* Logo */
+  .logo{text-align:center;font-family:Montserrat;line-height:1}
+  .logo .name{font-size:76px;font-weight:500;letter-spacing:5px;color:#7a7f84}
+  .logo .name b{color:var(--teal);font-weight:600}
+  .logo .sub{margin-top:16px;font-size:28px;letter-spacing:3px;color:var(--teal-dark);font-weight:400}
+
+  /* Moño */
+  #bow{position:absolute;width:360px;height:260px;left:360px}
+
+  /* Tarjeta */
+  #card{position:absolute;left:130px;width:820px;height:1420px;border-radius:44px;background:var(--papel);
+    box-shadow:0 40px 90px rgba(0,0,0,.18);overflow:hidden;transform-origin:50% 0}
+  .cardHead{display:flex;justify-content:space-between;align-items:flex-start;padding:60px 60px 0}
+  .cardHead .logo{text-align:left}
+  .cardHead .logo .name{font-size:62px}
+  .cardHead .logo .sub{font-size:24px}
+  .cardHead .tag{font-family:Montserrat;font-style:italic;font-size:36px;color:var(--gris);border-bottom:2px solid #c3c7ca;padding-bottom:10px;margin-top:20px}
+  .hero{position:relative;height:330px;margin-top:30px}
+  .photo{position:absolute;left:0;top:0;width:470px;height:330px;
+    background:radial-gradient(circle at 60% 45%,#f6e6dc 0 26%,transparent 27%),
+               radial-gradient(circle at 40% 70%,#cfe9ef 0 34%,transparent 35%),
+               linear-gradient(120deg,#e4eef0,#f7f7f7);
+    -webkit-mask-image:linear-gradient(90deg,#000 65%,transparent);mask-image:linear-gradient(90deg,#000 65%,transparent);
+    background-size:cover;background-position:center}
+  .photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:#8aa;letter-spacing:2px}
+  .heroWave{position:absolute;left:0;bottom:-10px;width:420px}
+  .giftIcon{position:absolute;right:90px;top:20px;width:200px;height:200px}
+  .pill{margin:20px auto 0;width:max-content;max-width:90%;background:linear-gradient(180deg,#25b3a9,var(--teal-dark));color:#fff;
+    font-size:44px;font-weight:500;padding:14px 46px;border-radius:60px;box-shadow:0 8px 18px rgba(15,127,120,.3)}
+  .title{text-align:center;font-size:104px;font-weight:700;color:var(--teal-dark);margin-top:10px;letter-spacing:-1px}
+  .price{margin:26px auto 0;width:max-content;border:3px solid #7fcac4;border-radius:60px;padding:14px 50px;font-size:44px;color:#4c5257}
+  .price b{color:var(--teal-dark);font-size:54px;margin-left:10px}
+  .excl{text-align:center;margin-top:34px;font-style:italic;font-size:34px;color:#555b60}
+  .excl::before,.excl::after{content:"";display:inline-block;width:70px;height:2px;background:#9aa0a5;vertical-align:middle;margin:0 24px}
+  .vig{text-align:center;margin-top:14px;font-size:28px;color:#6b7076}
+  .note{margin:28px auto 0;width:max-content;background:var(--teal-light);border-radius:30px;padding:14px 40px;font-size:32px;color:#3e5552}
+  .cta{position:relative;margin:36px auto 0;width:max-content;display:flex;align-items:center;gap:22px;
+    background:linear-gradient(180deg,#25b3a9,var(--teal-dark));color:#fff;font-size:44px;font-weight:600;
+    padding:24px 60px;border-radius:80px;box-shadow:0 14px 30px rgba(15,127,120,.35)}
+  .cta svg{width:60px;height:60px}
+  .reveal{opacity:0}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+  #veil{position:absolute;inset:0;background:#eef0ef;opacity:0;pointer-events:none}
+
+  /* Controles (se ocultan con ?clean) */
+  #controls{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:9;font-family:Poppins;font-size:13px}
+  #controls button{border:0;background:#fff;padding:8px 14px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Fondo -->
+  <div class="bokeh" style="left:600px;top:60px;width:300px;height:300px;background:#fff"></div>
+  <div class="bokeh" style="left:820px;top:520px;width:200px;height:400px;background:#fff"></div>
+  <div class="bokeh" style="left:-80px;top:1500px;width:500px;height:300px;background:#fff"></div>
+  <svg class="leaf" viewBox="0 0 200 200"><g fill="#5f8f4e">
+    <path d="M20 120 C60 60 120 40 190 30 C130 60 80 90 20 120Z"/>
+    <path d="M10 100 C40 40 90 10 150 0 C100 35 60 65 10 100Z" fill="#6f9f5a"/>
+    <path d="M30 150 C80 110 140 100 200 110 C140 120 90 140 30 150Z" fill="#4e7d40"/>
+    <path d="M0 80 C10 30 40 0 80 -10 C55 25 30 50 0 80Z" fill="#7aa864"/></g></svg>
+  <div class="bg-logo" id="bgLogo"></div>
+  <svg class="wave" viewBox="0 0 700 200" fill="none">
+    <path d="M0 180 C200 120 400 200 700 40" stroke="#7fd0c8" stroke-width="22" stroke-linecap="round"/>
+    <path d="M60 200 C250 150 450 210 700 90" stroke="#b5e5e0" stroke-width="14" stroke-linecap="round"/>
+  </svg>
+
+  <div id="scene">
+    <div id="envBack" class="env"></div>
+
+    <div id="card">
+      <div class="cardHead">
+        <div class="logo"><div class="name" data-f="marca"></div><div class="sub" data-f="sub"></div></div>
+        <div class="tag reveal r1">Gift Card</div>
+      </div>
+      <div class="hero">
+        <div class="photo" id="photo"><div class="ph">TU FOTO AQUÍ</div></div>
+        <svg class="heroWave" viewBox="0 0 420 80" fill="none"><path d="M0 60 C120 10 240 80 420 30" stroke="#8fd6cf" stroke-width="12" stroke-linecap="round"/><path d="M0 78 C140 40 260 90 420 55" stroke="#c4ebe7" stroke-width="8" stroke-linecap="round"/></svg>
+        <svg class="giftIcon" viewBox="0 0 100 100" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linejoin="round">
+          <rect x="18" y="45" width="64" height="45" rx="2"/><rect x="13" y="33" width="74" height="13" rx="2"/>
+          <line x1="50" y1="33" x2="50" y2="90"/><path d="M50 33 C40 18 25 22 32 31 C35 34 45 33 50 33 C55 33 65 34 68 31 C75 22 60 18 50 33Z"/>
+          <g id="sparks"><line x1="70" y1="14" x2="74" y2="6"/><line x1="80" y1="20" x2="88" y2="14"/><line x1="84" y1="30" x2="93" y2="28"/><line x1="60" y1="12" x2="60" y2="3"/></g>
+        </svg>
+      </div>
+      <div class="pill" data-f="regalo"></div>
+      <div class="title" data-f="servicio"></div>
+      <div class="price reveal r2"><span data-f="precioLabel"></span><b data-f="precio"></b></div>
+      <div class="excl reveal r3" data-f="exclusivo"></div>
+      <div class="vig reveal r3" data-f="vigencia"></div>
+      <div class="note reveal r4" data-f="nota"></div>
+      <div class="cta reveal r5" id="cta">
+        <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.6 1.9 6.5L3 29l7.2-2.3c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.4 1.4-4.2-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 25.9 16 25.9zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 2.9 1.1 3.5.9 4.1.9.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.3-.3-.4-.6-.5z"/></svg>
+        <span data-f="cta"></span>
+      </div>
+    </div>
+
+    <div id="envFront" class="env"><div class="giftLabel">Gift Card</div></div>
+
+    <div id="flap" class="env">
+      <div class="face back"></div>
+      <div class="face front"><div class="logoWrap"><div class="logo"><div class="name" data-f="marca"></div><div class="sub" data-f="sub"></div></div></div></div>
+    </div>
+
+    <!-- Moño de cinta -->
+    <svg id="bow" viewBox="0 0 360 260">
+      <defs>
+        <linearGradient id="rib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc4b9"/><stop offset=".5" stop-color="#14968d"/><stop offset="1" stop-color="#0b6f69"/></linearGradient>
+        <linearGradient id="ribHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <filter id="sh"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-opacity=".25"/></filter>
+      </defs>
+      <g filter="url(#sh)">
+        <g id="tails">
+          <path d="M165 110 L95 240 L125 225 L140 250 L180 120Z" fill="url(#rib)"/>
+          <path d="M195 110 L265 240 L235 225 L220 250 L180 120Z" fill="url(#rib)"/>
+        </g>
+        <g id="loopL"><path d="M178 105 C130 40 40 20 25 70 C15 110 60 140 100 135 C130 132 160 120 178 112Z" fill="url(#rib)"/>
+          <path d="M170 104 C130 60 60 45 45 75 C80 70 130 85 170 104Z" fill="url(#ribHi)"/></g>
+        <g id="loopR"><path d="M182 105 C230 40 320 20 335 70 C345 110 300 140 260 135 C230 132 200 120 182 112Z" fill="url(#rib)"/>
+          <path d="M190 104 C230 60 300 45 315 75 C280 70 230 85 190 104Z" fill="url(#ribHi)"/></g>
+        <rect x="158" y="90" width="44" height="40" rx="12" fill="url(#rib)"/>
+        <rect x="162" y="94" width="36" height="12" rx="6" fill="url(#ribHi)"/>
+      </g>
+    </svg>
+  </div>
+  <div id="veil"></div>
+  <div id="flash"></div>
+</div>
+
+<div id="controls"><button id="replay">↻ Repetir</button><button id="pause">❚❚ Pausa</button></div>
+
+<script>
+/* ====== TEXTOS (edítalos aquí) ====== */
+const CONFIG = {
+  marca:       'DERM<b>O</b>CEL',
+  sub:         'Cosmetología Médica',
+  regalo:      'Regalo de una sesión de',
+  servicio:    'HydraFacial',
+  precioLabel: 'Valor especial:',
+  precio:      '$1.500',
+  exclusivo:   'Exclusivo para pacientes',
+  vigencia:    'Vigencia hasta el 31 de marzo de 2027',
+  nota:        'Tarjeta personalizada al confirmar',
+  cta:         'Solicitala por WhatsApp',
+  foto:        '',          // ej: 'foto.jpg' (ruta o URL de la imagen del tratamiento)
+  duracion:    9            // segundos por ciclo
+};
+
+document.querySelectorAll('[data-f]').forEach(el => el.innerHTML = CONFIG[el.dataset.f]);
+document.getElementById('bgLogo').innerHTML = CONFIG.marca.replace(/<[^>]+>/g,'');
+if (CONFIG.foto){ const p=document.getElementById('photo'); p.style.backgroundImage=`url(${CONFIG.foto})`; p.innerHTML=''; }
+
+/* Escalar el escenario a la ventana */
+const stage = document.getElementById('stage');
+function fit(){ const s=Math.min(innerWidth/1080, innerHeight/1920); stage.style.transform=`scale(${s})`; }
+addEventListener('resize', fit); fit();
+if (location.search.includes('clean')) document.getElementById('controls').remove();
+
+/* ====== LÍNEA DE TIEMPO ====== */
+const $ = id => document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;      // easeInOutCubic
+const out=x=>1-Math.pow(1-x,3);                          // easeOutCubic
+const back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);} // easeOutBack
+const lerp=(a,b,k)=>a+(b-a)*k;
+
+const ENV_TOP = 880;   // posición vertical del sobre
+const reveals = [...document.querySelectorAll('.reveal')];
+
+function render(t){
+  // t en segundos dentro del ciclo
+  const float = Math.sin(t*2.2)*8;
+
+  // 1) Entrada del sobre (0 – 0.9s)
+  const kIn = out(seg(t,0,.9));
+  // 4) El sobre baja y desaparece (3.6 – 4.6s)
+  const kDrop = ease(seg(t,3.6,4.6));
+  const envY = ENV_TOP + (1-kIn)*120 + kDrop*900 + float*(1-kDrop);
+  const envOp = kIn*(1-kDrop);
+  const envScale = lerp(.92,1,kIn);
+  for (const id of ['envBack','envFront','flap']){
+    const el=$(id); el.style.top=envY+'px'; el.style.opacity=envOp;
+  }
+  $('envBack').style.transform=$('envFront').style.transform=`scale(${envScale})`;
+
+  // 2) Se abre la solapa (1.3 – 2.2s)
+  const kFlap = ease(seg(t,1.3,2.2));
+  const ang = kFlap*180;
+  $('flap').style.transform=`scale(${envScale}) rotateX(${ang}deg)`;
+  $('flap').style.zIndex = ang<90 ? 6 : 1;
+  $('envBack').style.zIndex=0; $('envFront').style.zIndex=4;
+
+  // Moño: acompaña al sobre, se desliza un poco al abrir y cae con él
+  const bowY = envY + lerp(215, 285, kFlap) - 40;
+  $('bow').style.top = bowY+'px';
+  $('bow').style.opacity = envOp;
+  $('bow').style.zIndex = 7;
+  const wob = Math.sin(t*6)*(1-seg(t,0,1.3))*3;
+  $('bow').style.transform=`scale(${lerp(.6,1,back(seg(t,.3,1.1)))}) rotate(${wob}deg)`;
+
+  // 3) La tarjeta sale del sobre (2.2 – 3.4s)  y  4) se centra a pantalla (3.6 – 4.6s)
+  const kRise = ease(seg(t,2.1,3.4));
+  const kCenter = ease(seg(t,3.5,4.6));
+  const cardScale = lerp(.86, 1, kCenter);
+  const insideY = envY + 60;                // escondida dentro del sobre
+  const peekY   = ENV_TOP - 660;            // asomando
+  const finalY  = (1920-1420)/2;            // centrada
+  const cardY = lerp(lerp(insideY, peekY, kRise) + float*(1-kCenter), finalY, kCenter);
+  const c=$('card');
+  c.style.top = cardY+'px';
+  c.style.zIndex = kCenter>.35 ? 8 : 2;     // pasa delante del sobre
+  c.style.opacity = t<1.4?0:1;
+  c.style.transform=`scale(${cardScale})`;
+  // recorta la parte de la tarjeta que quedaría por debajo del sobre
+  const visible = (envY + 600 - cardY) / cardScale;
+  const cut = Math.max(0, 1420 - visible) * (1 - kCenter);
+  c.style.clipPath = `inset(0 0 ${cut}px 0 round 44px)`;
+
+  // 5) Aparecen los detalles en cascada (4.4 – 5.6s)
+  reveals.forEach(el=>{
+    const i = +el.className.match(/r(\d)/)[1];
+    const k = out(seg(t, 4.2 + i*.18, 4.7 + i*.18));
+    el.style.opacity=k; el.style.transform=`translateY(${(1-k)*30}px)`;
+  });
+
+  // Botón de WhatsApp late
+  const pulse = t>5.6 ? 1 + Math.max(0,Math.sin((t-5.6)*5))*.04 : 1;
+  $('cta').style.transform += ` scale(${pulse})`;
+  $('sparks').style.opacity = .4 + .6*Math.abs(Math.sin(t*4));
+
+  // destello suave al centrarse + fundido final para el loop
+  $('flash').style.opacity = Math.sin(Math.PI*seg(t,3.9,4.5))*.35;
+  const D=CONFIG.duracion;
+  $('veil').style.opacity = Math.max(1-seg(t,0,.5), seg(t,D-.6,D));
+}
+
+/* reproducción en vivo */
+let start=performance.now(), paused=false, pausedAt=0;
+function loop(now){ if(!paused){ render(((now-start)/1000)%CONFIG.duracion); } requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+if($('replay')){ $('replay').onclick=()=>{start=performance.now();paused=false;$('pause').textContent='❚❚ Pausa';};
+$('pause').onclick=()=>{ if(paused){start=performance.now()-pausedAt;paused=false;$('pause').textContent='❚❚ Pausa';}
+  else{pausedAt=performance.now()-start;paused=true;$('pause').textContent='▶ Seguir';} }; }
+
+/* para exportar a video cuadro a cuadro */
+window.renderAt = t => { paused=true; render(t); };
+</script>
+</body>
+</html>
