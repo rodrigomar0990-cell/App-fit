@@ -64,8 +64,8 @@
   .cardHead{display:flex;justify-content:space-between;align-items:flex-start;padding:50px 60px 0}
   .cardHead .logoImg{width:320px;margin-top:-30px}
   .cardHead .tag{font-family:Montserrat;font-style:italic;font-size:36px;color:var(--gold);border-bottom:2px solid var(--gold-dark);padding-bottom:10px;margin-top:20px}
-  .hero{position:relative;height:290px;margin-top:0}
-  .photo{position:absolute;left:0;top:0;width:470px;height:290px;
+  .hero{position:relative;height:210px;margin-top:0}
+  .photo{position:absolute;left:0;top:0;width:470px;height:210px;
     background:radial-gradient(circle at 60% 45%,#3a3125 0 26%,transparent 27%),
                radial-gradient(circle at 40% 70%,#2a2620 0 34%,transparent 35%),
                linear-gradient(120deg,#1d1c1a,#121212);
@@ -73,11 +73,12 @@
     background-size:cover;background-position:center}
   .photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold-dark);letter-spacing:2px}
   .heroWave{position:absolute;left:0;bottom:-10px;width:420px}
-  .giftIcon{position:absolute;right:90px;top:20px;width:200px;height:200px}
+  .giftIcon{position:absolute;right:90px;top:10px;width:180px;height:180px}
   .pill{margin:20px auto 0;width:max-content;max-width:90%;background:var(--gold-grad);color:#1a1408;
     font-size:44px;font-weight:500;padding:14px 46px;border-radius:60px;box-shadow:0 8px 22px rgba(201,164,92,.3)}
-  .title{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:130px;font-weight:600;line-height:1.05;margin-top:10px;
+  .title{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:112px;font-weight:600;line-height:1;margin-top:10px;
     background:linear-gradient(180deg,#fbeec6 0%,#d9b670 50%,#a47e3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .title .plus{font-size:.7em}
   .price{margin:26px auto 0;width:max-content;border:3px solid var(--gold);border-radius:60px;padding:14px 50px;font-size:44px;color:#e9e2d2}
   .price b{color:var(--gold-light);font-size:54px;margin-left:10px}
   .excl{text-align:center;margin-top:34px;font-style:italic;font-size:34px;color:#d8cfbd}
@@ -156,12 +157,12 @@
 <script>
 /* ====== TEXTOS (edítalos aquí) ====== */
 const CONFIG = {
-  regalo:      'Regalo de una sesión de',
-  servicio:    'HydraFacial',
-  precioLabel: 'Valor especial:',
-  precio:      '$1.500',
-  exclusivo:   'Exclusivo para pacientes',
-  vigencia:    'Vigencia hasta el 31 de marzo de 2027',
+  regalo:      'Promo especial para labios',
+  servicio:    'Hidra Color<br><span class="plus">+</span> Hidralips',
+  precioLabel: 'Precio promo:',
+  precio:      '$2.500',
+  exclusivo:   'Por tiempo limitado',
+  vigencia:    'Válido hasta el 28 de febrero de 2027',
   nota:        'Tarjeta personalizada al confirmar',
   cta:         'Solicitala por WhatsApp',
   foto:        '',          // ej: 'foto.jpg' (ruta o URL de la imagen del tratamiento)
