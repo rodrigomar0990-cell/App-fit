@@ -56,7 +56,7 @@
   .logo .sub{margin-top:16px;font-size:28px;letter-spacing:3px;color:var(--teal-dark);font-weight:400}
 
   /* Moño */
-  #bow{position:absolute;width:360px;height:260px;left:360px}
+  #bow{position:absolute;width:320px;height:auto;left:380px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.22)) drop-shadow(0 2px 2px rgba(0,0,0,.15))}
 
   /* Tarjeta */
   #card{position:absolute;left:130px;width:820px;height:1420px;border-radius:44px;background:var(--papel);
@@ -151,26 +151,8 @@
       <div class="face front"><div class="logoWrap"><div class="logo"><div class="name" data-f="marca"></div><div class="sub" data-f="sub"></div></div></div></div>
     </div>
 
-    <!-- Moño de cinta -->
-    <svg id="bow" viewBox="0 0 360 260">
-      <defs>
-        <linearGradient id="rib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cc4b9"/><stop offset=".5" stop-color="#14968d"/><stop offset="1" stop-color="#0b6f69"/></linearGradient>
-        <linearGradient id="ribHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-        <filter id="sh"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-opacity=".25"/></filter>
-      </defs>
-      <g filter="url(#sh)">
-        <g id="tails">
-          <path d="M165 110 L95 240 L125 225 L140 250 L180 120Z" fill="url(#rib)"/>
-          <path d="M195 110 L265 240 L235 225 L220 250 L180 120Z" fill="url(#rib)"/>
-        </g>
-        <g id="loopL"><path d="M178 105 C130 40 40 20 25 70 C15 110 60 140 100 135 C130 132 160 120 178 112Z" fill="url(#rib)"/>
-          <path d="M170 104 C130 60 60 45 45 75 C80 70 130 85 170 104Z" fill="url(#ribHi)"/></g>
-        <g id="loopR"><path d="M182 105 C230 40 320 20 335 70 C345 110 300 140 260 135 C230 132 200 120 182 112Z" fill="url(#rib)"/>
-          <path d="M190 104 C230 60 300 45 315 75 C280 70 230 85 190 104Z" fill="url(#ribHi)"/></g>
-        <rect x="158" y="90" width="44" height="40" rx="12" fill="url(#rib)"/>
-        <rect x="162" y="94" width="36" height="12" rx="6" fill="url(#ribHi)"/>
-      </g>
-    </svg>
+    <!-- Moño real (mono.png, fondo transparente) -->
+    <img id="bow" src="mono.png" alt="">
   </div>
   <div id="veil"></div>
   <div id="flash"></div>
@@ -241,7 +223,7 @@ function render(t){
   $('envBack').style.zIndex=0; $('envFront').style.zIndex=4;
 
   // Moño: acompaña al sobre, se desliza un poco al abrir y cae con él
-  const bowY = envY + lerp(215, 285, kFlap) - 40;
+  const bowY = envY + lerp(212, 236, kFlap);
   $('bow').style.top = bowY+'px';
   $('bow').style.opacity = envOp;
   $('bow').style.zIndex = 7;
