@@ -6,92 +6,91 @@
 <title>Gift Card – Animación</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ====== COLORES DE MARCA (edítalos aquí) ====== */
   :root{
-    --teal:#1aa39a;
-    --teal-dark:#0f7f78;
-    --teal-light:#d9f1ee;
-    --gris:#6b7076;
-    --papel:#fbfbfb;
+    --gold:#c9a45c;
+    --gold-light:#f1dca4;
+    --gold-dark:#8a6a2c;
+    --gold-grad:linear-gradient(180deg,#f6e3ad 0%,#d4b06a 45%,#a8823e 100%);
+    --negro:#0b0b0b;
+    --negro2:#161616;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;background:#e9eceb;overflow:hidden}
+  html,body{height:100%;background:#000;overflow:hidden}
   body{display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif}
 
   /* Escenario vertical 9:16 (1080x1920) que se escala a la pantalla */
   #stage{position:relative;width:1080px;height:1920px;overflow:hidden;transform-origin:center;flex:none;
     background:
-      radial-gradient(ellipse 60% 30% at 70% 12%, rgba(255,255,255,.95), transparent 70%),
-      radial-gradient(ellipse 50% 25% at 20% 85%, rgba(255,255,255,.8), transparent 70%),
-      linear-gradient(180deg,#e6e9e8 0%,#f3f4f4 45%,#dfe3e2 100%);}
+      radial-gradient(ellipse 70% 35% at 50% 45%, rgba(201,164,92,.16), transparent 70%),
+      radial-gradient(ellipse 60% 30% at 75% 10%, rgba(241,220,164,.10), transparent 70%),
+      linear-gradient(180deg,#050505 0%,#121110 50%,#050505 100%);}
   /* Fondo desenfocado tipo consultorio */
-  .bokeh{position:absolute;border-radius:50%;filter:blur(40px);opacity:.7}
+  .bokeh{position:absolute;border-radius:50%;filter:blur(3px);background:radial-gradient(circle,#f6e3ad,rgba(201,164,92,0) 70%)}
   .leaf{position:absolute;left:-60px;top:-40px;width:420px;height:420px;filter:blur(6px);opacity:.75}
   .wave{position:absolute;right:-80px;bottom:40px;width:700px;opacity:.55}
-  .bg-logo{position:absolute;right:120px;top:190px;font-family:Montserrat;font-weight:500;font-size:70px;letter-spacing:4px;color:#9aa3a3;filter:blur(5px);opacity:.6}
+  .bg-logo{position:absolute;left:50%;top:60px;width:900px;margin-left:-450px;filter:blur(7px);opacity:.18}
 
   /* Capas del sobre */
   #scene{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:2200px}
   .env{position:absolute;left:90px;width:900px;height:620px}
-  #envBack{background:linear-gradient(180deg,var(--teal) 0%,var(--teal-dark) 100%);border-radius:14px;box-shadow:0 40px 80px rgba(0,0,0,.18)}
-  #envFront{background:linear-gradient(170deg,#ffffff 0%,#f1f2f2 100%);border-radius:0 0 14px 14px;
+  #envBack{background:var(--gold-grad);border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 60px rgba(201,164,92,.15)}
+  #envFront{background:linear-gradient(170deg,#1e1d1b 0%,#0c0c0c 100%);border-radius:0 0 14px 14px;
     clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
   #envFront::before,#envFront::after{content:"";position:absolute;inset:0}
-  #envFront::before{background:linear-gradient(35deg,transparent 49.6%,rgba(0,0,0,.05) 50%,transparent 50.6%)}
-  #envFront::after{background:linear-gradient(-35deg,transparent 49.6%,rgba(0,0,0,.05) 50%,transparent 50.6%)}
-  .giftLabel{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-family:Montserrat;font-size:40px;letter-spacing:4px;color:var(--gris);font-weight:400}
-  .giftLabel::before,.giftLabel::after{content:"";display:inline-block;width:60px;height:2px;background:#9aa0a5;vertical-align:middle;margin:0 26px}
+  #envFront::before{background:linear-gradient(35deg,transparent 49.6%,rgba(201,164,92,.45) 50%,transparent 50.6%)}
+  #envFront::after{background:linear-gradient(-35deg,transparent 49.6%,rgba(201,164,92,.45) 50%,transparent 50.6%)}
+  .giftLabel{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-family:Montserrat;font-size:40px;letter-spacing:6px;color:var(--gold);font-weight:400}
+  .giftLabel::before,.giftLabel::after{content:"";display:inline-block;width:60px;height:2px;background:var(--gold-dark);vertical-align:middle;margin:0 26px}
   #flap{height:360px;transform-origin:50% 0;transform-style:preserve-3d}
   #flap .face{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%)}
-  #flap .front{background:linear-gradient(180deg,#ffffff 0%,#f0f1f1 100%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.1))}
-  #flap .back{background:linear-gradient(0deg,var(--teal) 0%,#28b3a9 100%);transform:rotateX(180deg)}
-  #flap .logoWrap{position:absolute;left:0;right:0;top:70px}
+  #flap .front{background:linear-gradient(180deg,#232220 0%,#0f0f0f 100%)}
+  #flap .edge{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--gold-grad);transform:translateY(4px)}
+  #flap .back{background:linear-gradient(0deg,#a8823e 0%,#f1dca4 100%);transform:rotateX(180deg)}
+  #flap .logoWrap{position:absolute;left:0;right:0;top:18px;text-align:center}
+  #flap .logoWrap img{width:215px;margin:0 auto}
 
   /* Logo */
-  .logo{text-align:center;font-family:Montserrat;line-height:1}
-  .logo .name{font-size:76px;font-weight:500;letter-spacing:5px;color:#7a7f84}
-  .logo .name b{color:var(--teal);font-weight:600}
-  .logo .sub{margin-top:16px;font-size:28px;letter-spacing:3px;color:var(--teal-dark);font-weight:400}
+  .logoImg{display:block;filter:drop-shadow(0 0 10px rgba(241,220,164,.25))}
 
   /* Moño */
-  #bow{position:absolute;width:320px;height:auto;left:380px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.22)) drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+  #bow{position:absolute;width:320px;height:auto;left:380px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(241,220,164,.18))}
 
   /* Tarjeta */
-  #card{position:absolute;left:130px;width:820px;height:1420px;border-radius:44px;background:var(--papel);
-    box-shadow:0 40px 90px rgba(0,0,0,.18);overflow:hidden;transform-origin:50% 0}
-  .cardHead{display:flex;justify-content:space-between;align-items:flex-start;padding:60px 60px 0}
-  .cardHead .logo{text-align:left}
-  .cardHead .logo .name{font-size:62px}
-  .cardHead .logo .sub{font-size:24px}
-  .cardHead .tag{font-family:Montserrat;font-style:italic;font-size:36px;color:var(--gris);border-bottom:2px solid #c3c7ca;padding-bottom:10px;margin-top:20px}
-  .hero{position:relative;height:330px;margin-top:30px}
-  .photo{position:absolute;left:0;top:0;width:470px;height:330px;
-    background:radial-gradient(circle at 60% 45%,#f6e6dc 0 26%,transparent 27%),
-               radial-gradient(circle at 40% 70%,#cfe9ef 0 34%,transparent 35%),
-               linear-gradient(120deg,#e4eef0,#f7f7f7);
+  #card{position:absolute;left:130px;width:820px;height:1420px;border-radius:44px;background:linear-gradient(170deg,#1c1b19 0%,#0b0b0b 60%,#141311 100%);
+    box-shadow:0 40px 90px rgba(0,0,0,.8),0 0 0 3px rgba(201,164,92,.75),0 0 0 12px rgba(201,164,92,.0),0 0 70px rgba(201,164,92,.18);overflow:hidden;transform-origin:50% 0}
+  .cardHead{display:flex;justify-content:space-between;align-items:flex-start;padding:50px 60px 0}
+  .cardHead .logoImg{width:320px;margin-top:-30px}
+  .cardHead .tag{font-family:Montserrat;font-style:italic;font-size:36px;color:var(--gold);border-bottom:2px solid var(--gold-dark);padding-bottom:10px;margin-top:20px}
+  .hero{position:relative;height:290px;margin-top:0}
+  .photo{position:absolute;left:0;top:0;width:470px;height:290px;
+    background:radial-gradient(circle at 60% 45%,#3a3125 0 26%,transparent 27%),
+               radial-gradient(circle at 40% 70%,#2a2620 0 34%,transparent 35%),
+               linear-gradient(120deg,#1d1c1a,#121212);
     -webkit-mask-image:linear-gradient(90deg,#000 65%,transparent);mask-image:linear-gradient(90deg,#000 65%,transparent);
     background-size:cover;background-position:center}
-  .photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:#8aa;letter-spacing:2px}
+  .photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold-dark);letter-spacing:2px}
   .heroWave{position:absolute;left:0;bottom:-10px;width:420px}
   .giftIcon{position:absolute;right:90px;top:20px;width:200px;height:200px}
-  .pill{margin:20px auto 0;width:max-content;max-width:90%;background:linear-gradient(180deg,#25b3a9,var(--teal-dark));color:#fff;
-    font-size:44px;font-weight:500;padding:14px 46px;border-radius:60px;box-shadow:0 8px 18px rgba(15,127,120,.3)}
-  .title{text-align:center;font-size:104px;font-weight:700;color:var(--teal-dark);margin-top:10px;letter-spacing:-1px}
-  .price{margin:26px auto 0;width:max-content;border:3px solid #7fcac4;border-radius:60px;padding:14px 50px;font-size:44px;color:#4c5257}
-  .price b{color:var(--teal-dark);font-size:54px;margin-left:10px}
-  .excl{text-align:center;margin-top:34px;font-style:italic;font-size:34px;color:#555b60}
-  .excl::before,.excl::after{content:"";display:inline-block;width:70px;height:2px;background:#9aa0a5;vertical-align:middle;margin:0 24px}
-  .vig{text-align:center;margin-top:14px;font-size:28px;color:#6b7076}
-  .note{margin:28px auto 0;width:max-content;background:var(--teal-light);border-radius:30px;padding:14px 40px;font-size:32px;color:#3e5552}
+  .pill{margin:20px auto 0;width:max-content;max-width:90%;background:var(--gold-grad);color:#1a1408;
+    font-size:44px;font-weight:500;padding:14px 46px;border-radius:60px;box-shadow:0 8px 22px rgba(201,164,92,.3)}
+  .title{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:130px;font-weight:600;line-height:1.05;margin-top:10px;
+    background:linear-gradient(180deg,#fbeec6 0%,#d9b670 50%,#a47e3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .price{margin:26px auto 0;width:max-content;border:3px solid var(--gold);border-radius:60px;padding:14px 50px;font-size:44px;color:#e9e2d2}
+  .price b{color:var(--gold-light);font-size:54px;margin-left:10px}
+  .excl{text-align:center;margin-top:34px;font-style:italic;font-size:34px;color:#d8cfbd}
+  .excl::before,.excl::after{content:"";display:inline-block;width:70px;height:2px;background:var(--gold-dark);vertical-align:middle;margin:0 24px}
+  .vig{text-align:center;margin-top:14px;font-size:28px;color:#a99d86}
+  .note{margin:28px auto 0;width:max-content;background:rgba(201,164,92,.14);border:1px solid rgba(201,164,92,.4);border-radius:30px;padding:14px 40px;font-size:32px;color:var(--gold-light)}
   .cta{position:relative;margin:36px auto 0;width:max-content;display:flex;align-items:center;gap:22px;
-    background:linear-gradient(180deg,#25b3a9,var(--teal-dark));color:#fff;font-size:44px;font-weight:600;
-    padding:24px 60px;border-radius:80px;box-shadow:0 14px 30px rgba(15,127,120,.35)}
+    background:var(--gold-grad);color:#15100a;font-size:44px;font-weight:600;
+    padding:24px 60px;border-radius:80px;box-shadow:0 14px 34px rgba(201,164,92,.35)}
   .cta svg{width:60px;height:60px}
   .reveal{opacity:0}
-  #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-  #veil{position:absolute;inset:0;background:#eef0ef;opacity:0;pointer-events:none}
+  #flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff3d1,rgba(201,164,92,.3) 60%,transparent);opacity:0;pointer-events:none}
+  #veil{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 
   /* Controles (se ocultan con ?clean) */
   #controls{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:9;font-family:Poppins;font-size:13px}
@@ -101,18 +100,11 @@
 <body>
 <div id="stage">
   <!-- Fondo -->
-  <div class="bokeh" style="left:600px;top:60px;width:300px;height:300px;background:#fff"></div>
-  <div class="bokeh" style="left:820px;top:520px;width:200px;height:400px;background:#fff"></div>
-  <div class="bokeh" style="left:-80px;top:1500px;width:500px;height:300px;background:#fff"></div>
-  <svg class="leaf" viewBox="0 0 200 200"><g fill="#5f8f4e">
-    <path d="M20 120 C60 60 120 40 190 30 C130 60 80 90 20 120Z"/>
-    <path d="M10 100 C40 40 90 10 150 0 C100 35 60 65 10 100Z" fill="#6f9f5a"/>
-    <path d="M30 150 C80 110 140 100 200 110 C140 120 90 140 30 150Z" fill="#4e7d40"/>
-    <path d="M0 80 C10 30 40 0 80 -10 C55 25 30 50 0 80Z" fill="#7aa864"/></g></svg>
-  <div class="bg-logo" id="bgLogo"></div>
+  <div id="bokehs"></div>
+  <img class="bg-logo" src="logo.png" alt="">
   <svg class="wave" viewBox="0 0 700 200" fill="none">
-    <path d="M0 180 C200 120 400 200 700 40" stroke="#7fd0c8" stroke-width="22" stroke-linecap="round"/>
-    <path d="M60 200 C250 150 450 210 700 90" stroke="#b5e5e0" stroke-width="14" stroke-linecap="round"/>
+    <path d="M0 180 C200 120 400 200 700 40" stroke="#a8823e" stroke-width="10" stroke-linecap="round"/>
+    <path d="M60 200 C250 150 450 210 700 90" stroke="#f1dca4" stroke-width="5" stroke-linecap="round"/>
   </svg>
 
   <div id="scene">
@@ -120,13 +112,13 @@
 
     <div id="card">
       <div class="cardHead">
-        <div class="logo"><div class="name" data-f="marca"></div><div class="sub" data-f="sub"></div></div>
+        <img class="logoImg" src="logo.png" alt="Logo">
         <div class="tag reveal r1">Gift Card</div>
       </div>
       <div class="hero">
         <div class="photo" id="photo"><div class="ph">TU FOTO AQUÍ</div></div>
-        <svg class="heroWave" viewBox="0 0 420 80" fill="none"><path d="M0 60 C120 10 240 80 420 30" stroke="#8fd6cf" stroke-width="12" stroke-linecap="round"/><path d="M0 78 C140 40 260 90 420 55" stroke="#c4ebe7" stroke-width="8" stroke-linecap="round"/></svg>
-        <svg class="giftIcon" viewBox="0 0 100 100" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linejoin="round">
+        <svg class="heroWave" viewBox="0 0 420 80" fill="none"><path d="M0 60 C120 10 240 80 420 30" stroke="#a8823e" stroke-width="6" stroke-linecap="round"/><path d="M0 78 C140 40 260 90 420 55" stroke="#f1dca4" stroke-width="3" stroke-linecap="round"/></svg>
+        <svg class="giftIcon" viewBox="0 0 100 100" fill="none" stroke="var(--gold)" stroke-width="3.5" stroke-linejoin="round">
           <rect x="18" y="45" width="64" height="45" rx="2"/><rect x="13" y="33" width="74" height="13" rx="2"/>
           <line x1="50" y1="33" x2="50" y2="90"/><path d="M50 33 C40 18 25 22 32 31 C35 34 45 33 50 33 C55 33 65 34 68 31 C75 22 60 18 50 33Z"/>
           <g id="sparks"><line x1="70" y1="14" x2="74" y2="6"/><line x1="80" y1="20" x2="88" y2="14"/><line x1="84" y1="30" x2="93" y2="28"/><line x1="60" y1="12" x2="60" y2="3"/></g>
@@ -139,7 +131,7 @@
       <div class="vig reveal r3" data-f="vigencia"></div>
       <div class="note reveal r4" data-f="nota"></div>
       <div class="cta reveal r5" id="cta">
-        <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.6 1.9 6.5L3 29l7.2-2.3c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.4 1.4-4.2-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 25.9 16 25.9zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 2.9 1.1 3.5.9 4.1.9.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.3-.3-.4-.6-.5z"/></svg>
+        <svg viewBox="0 0 32 32" fill="#15100a"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.6 1.9 6.5L3 29l7.2-2.3c1.8 1 3.8 1.5 5.8 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.4 1.4-4.2-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 25.9 16 25.9zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 2.9 1.1 3.5.9 4.1.9.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.3-.3-.4-.6-.5z"/></svg>
         <span data-f="cta"></span>
       </div>
     </div>
@@ -148,11 +140,12 @@
 
     <div id="flap" class="env">
       <div class="face back"></div>
-      <div class="face front"><div class="logoWrap"><div class="logo"><div class="name" data-f="marca"></div><div class="sub" data-f="sub"></div></div></div></div>
+      <div class="edge"></div>
+      <div class="face front"><div class="logoWrap"><img class="logoImg" src="logo.png" alt="Logo"></div></div>
     </div>
 
     <!-- Moño real (mono.png, fondo transparente) -->
-    <img id="bow" src="mono.png" alt="">
+    <img id="bow" src="mono-dorado.png" alt="">
   </div>
   <div id="veil"></div>
   <div id="flash"></div>
@@ -163,8 +156,6 @@
 <script>
 /* ====== TEXTOS (edítalos aquí) ====== */
 const CONFIG = {
-  marca:       'DERM<b>O</b>CEL',
-  sub:         'Cosmetología Médica',
   regalo:      'Regalo de una sesión de',
   servicio:    'HydraFacial',
   precioLabel: 'Valor especial:',
@@ -178,7 +169,12 @@ const CONFIG = {
 };
 
 document.querySelectorAll('[data-f]').forEach(el => el.innerHTML = CONFIG[el.dataset.f]);
-document.getElementById('bgLogo').innerHTML = CONFIG.marca.replace(/<[^>]+>/g,'');
+/* partículas doradas del fondo */
+(()=>{const b=document.getElementById('bokehs');let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+ for(let i=0;i<34;i++){const d=document.createElement('div');d.className='bokeh';const z=6+r()*34;
+  Object.assign(d.style,{left:r()*1080+'px',top:r()*1920+'px',width:z+'px',height:z+'px',opacity:.15+r()*.5});
+  d.dataset.sp=(.3+r()).toFixed(2);d.dataset.ph=(r()*6).toFixed(2);b.appendChild(d);} })();
+const bokehs=[...document.querySelectorAll('#bokehs .bokeh')];
 if (CONFIG.foto){ const p=document.getElementById('photo'); p.style.backgroundImage=`url(${CONFIG.foto})`; p.innerHTML=''; }
 
 /* Escalar el escenario a la ventana */
@@ -258,6 +254,7 @@ function render(t){
   // Botón de WhatsApp late
   const pulse = t>5.6 ? 1 + Math.max(0,Math.sin((t-5.6)*5))*.04 : 1;
   $('cta').style.transform += ` scale(${pulse})`;
+  bokehs.forEach(d=>{d.style.transform=`translateY(${-((t*d.dataset.sp*18)%60)}px) scale(${.8+.3*Math.sin(t*2*d.dataset.sp+ +d.dataset.ph)})`;});
   $('sparks').style.opacity = .4 + .6*Math.abs(Math.sin(t*4));
 
   // destello suave al centrarse + fundido final para el loop
