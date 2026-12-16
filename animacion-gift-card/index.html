@@ -58,9 +58,7 @@
   #flap .logoWrap{position:absolute;left:0;right:0;top:18px}
   #flap .logoWrap img{width:215px;margin:0 auto}
   .logoImg{display:block;filter:drop-shadow(0 0 10px rgba(241,220,164,.2))}
-  /* moño 3D de satén (bow3d.js): el nudo queda en el centro del lienzo */
-  #bow{position:absolute;width:800px;height:900px;left:140px;transform-origin:50% 50.5%;pointer-events:none;
-    filter:drop-shadow(0 12px 10px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(241,220,164,.12))}
+  #bow{position:absolute;width:270px;height:auto;left:405px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.65)) drop-shadow(0 0 16px rgba(241,220,164,.14))}
   .ig{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px;font-family:var(--caps);font-size:24px;letter-spacing:.18em;color:#b39a6a}
   .ig svg{width:28px;height:28px}
 
@@ -155,7 +153,7 @@
       <div class="face front"><div class="logoWrap"><img class="logoImg" src="logo.png" alt="Logo"></div><div class="shadeF" id="shadeF"></div></div>
     </div>
 
-    <canvas id="bow" width="800" height="900"></canvas>
+    <img id="bow" src="mono-dorado.png" alt="">
   </div>
   <div id="veil"></div>
   <div id="flash"></div>
@@ -163,7 +161,6 @@
 
 <div id="controls"><button id="replay">↻ Repetir</button><button id="pause">❚❚ Pausa</button></div>
 
-<script src="bow3d.js"></script>
 <script>
 /* ====== TEXTOS (edítalos aquí) ====== */
 const CONFIG = {
@@ -177,12 +174,9 @@ const CONFIG = {
   cta:         'Solicitala por WhatsApp',
   foto:        'foto.jpg',          // ej: 'foto.jpg' (ruta o URL de la imagen del tratamiento)
   instagram:   '@lydia.pmu',
-  desatarMono: true,       // false = el moño queda fijo
-  duracion:    17           // segundos por ciclo
+  duracion:    15           // segundos por ciclo
 };
 
-if (location.search.includes('fijo')) { CONFIG.desatarMono=false; CONFIG.duracion-=2; }
-Bow3D.init(document.getElementById('bow'));
 document.querySelectorAll('[data-f]').forEach(el => el.innerHTML = CONFIG[el.dataset.f]);
 /* partículas doradas del fondo */
 (()=>{const b=document.getElementById('bokehs');let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
@@ -212,7 +206,7 @@ const reveals = [...document.querySelectorAll('.reveal')];
 
 function render(T){
   // pausa para que el moño se desate antes de abrir la solapa
-  const U0=1.15, UD = CONFIG.desatarMono ? 1.9 : 0;
+  const U0=1.15, UD = 0;
   const t = T<U0 ? T : Math.max(U0, T-UD);
   // t en segundos dentro del ciclo
   const float = Math.sin(t*2.2)*8;
@@ -244,13 +238,9 @@ function render(T){
 
   // Moño: acompaña al sobre, se desliza un poco al abrir y cae con él
   // Moño 3D: el nudo va sobre la punta de la solapa; se desata tirando de la cola derecha
-  const knotY = envY + 368;
-  const B=$('bow'); B.style.top = (knotY-455)+'px'; B.style.zIndex = 7; B.style.opacity = envOp;
+  const B=$('bow'); B.style.top = (envY + lerp(298, 306, kFlap))+'px'; B.style.zIndex = 7; B.style.opacity = envOp;
   const wob = Math.sin(t*6)*(1-seg(t,0,1.3))*3;
-  const intro = lerp(.6,1,back(seg(t,.3,1.1)));
-  B.style.transform=`scale(${.84*intro}) rotate(${wob}deg)`;
-  const pU = UD ? seg(T,U0,U0+UD) : 0;
-  Bow3D.render(pU);
+  B.style.transform=`scale(${lerp(.6,1,back(seg(t,.3,1.1)))}) rotate(${wob}deg)`;
 
   // 3) La tarjeta sale del sobre (2.2 – 3.4s)  y  4) se centra a pantalla (3.6 – 4.6s)
   const kRise = ease(seg(t,2.1,3.4));
