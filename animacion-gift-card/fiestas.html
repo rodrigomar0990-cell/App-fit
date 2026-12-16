@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felices Fiestas – Lydia Gonzalez PMU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+  :root{ --gold:#c9a45c; --gold-light:#efd9a0; --gold-dark:#8a6a2c; --ivory:#ece4d3;
+         --serif:'Bodoni Moda',Didot,serif; --caps:'Tenor Sans',sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#000;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;transform-origin:center;flex:none;
+    background:
+      radial-gradient(ellipse 65% 22% at 50% 42%, rgba(214,170,90,.22), transparent 70%),
+      radial-gradient(ellipse 90% 40% at 50% 100%, rgba(120,84,30,.18), transparent 70%),
+      linear-gradient(180deg,#070605 0%,#14110d 45%,#070605 100%);}
+  /* luces desenfocadas de fondo */
+  .bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(246,227,173,.9),rgba(201,164,92,0) 70%)}
+  #gl{position:absolute;inset:0;width:1080px;height:1920px}
+  .layer{position:absolute;left:0;right:0;text-align:center}
+  .logo{top:150px}
+  .logo img{width:360px;filter:drop-shadow(0 0 12px rgba(241,220,164,.2))}
+  .caps{font-family:var(--caps);text-transform:uppercase;color:var(--gold);letter-spacing:.45em;text-indent:.45em}
+  .ruled{display:flex;align-items:center;justify-content:center;gap:26px}
+  .ruled::before,.ruled::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .ruled::after{transform:scaleX(-1)}
+  .tag{top:1100px;font-size:24px}
+  .title{top:1170px;font-family:var(--serif);font-style:italic;font-size:112px;line-height:1.05;
+    background:linear-gradient(180deg,#fbeec6 0%,#d9b670 55%,#a47e3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{top:1305px;font-family:var(--serif);font-style:italic;font-size:54px;color:#d9bd7c}
+  .n{-webkit-text-stroke:1.3px #e2c27e} .sub .n{-webkit-text-stroke:1px #d9bd7c}
+  .orn{top:1420px;display:flex;align-items:center;justify-content:center;gap:16px}
+  .orn i{width:150px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .orn i:last-child{transform:scaleX(-1)}
+  .orn b{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold)}
+  .msg{top:1475px;font-family:var(--serif);font-style:italic;font-size:35px;line-height:1.55;color:var(--ivory)}
+  .firma{top:1690px}
+  .firma span{position:relative;display:inline-block;padding-bottom:14px;font-size:24px;letter-spacing:.32em;color:var(--gold-light)}
+  .firma i{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .ig{top:1775px;display:flex;align-items:center;justify-content:center;gap:14px;font-family:var(--caps);font-size:24px;letter-spacing:.18em;color:#b39a6a}
+  .ig svg{width:28px;height:28px}
+  .glint{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;opacity:0;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,252,236,1) 0 6%,rgba(255,240,200,.5) 11%,transparent 40%),
+      linear-gradient(0deg,transparent 47.5%,rgba(255,246,220,.95) 50%,transparent 52.5%),linear-gradient(90deg,transparent 47.5%,rgba(255,246,220,.95) 50%,transparent 52.5%);
+    -webkit-mask-image:radial-gradient(circle,#000 28%,transparent 70%);mask-image:radial-gradient(circle,#000 28%,transparent 70%)}
+  #veil{position:absolute;inset:0;background:#000;pointer-events:none}
+  #controls{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:9;font:13px sans-serif}
+  #controls button{border:0;background:#fff;padding:8px 14px;border-radius:20px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bokehs"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div class="layer logo t"><img src="logo.png" alt="Lydia Gonzalez PMU"></div>
+  <div class="layer caps ruled tag t" data-f="etiqueta"></div>
+  <div class="layer title t" data-f="titulo"></div>
+  <div class="layer sub t" data-f="subtitulo"></div>
+  <div class="layer orn t"><i></i><b></b><i></i></div>
+  <div class="layer msg t" data-f="mensaje"></div>
+  <div class="layer firma t"><span class="caps"><span data-f="firma"></span><i id="line"></i></span></div>
+  <div class="layer ig t"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a45c" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="#c9a45c" stroke="none"/></svg><span data-f="instagram"></span></div>
+  <div id="glints"></div>
+  <div id="veil"></div>
+</div>
+<div id="controls"><button id="replay">↻ Repetir</button><button id="pause">❚❚ Pausa</button></div>
+
+<script src="fiestas3d.js"></script>
+<script>
+/* ====== TEXTOS (edítalos aquí) ====== */
+const CONFIG = {
+  anio:      '2027',
+  etiqueta:  'Felices fiestas',
+  titulo:    'Feliz <span class="n">N</span>avidad',
+  subtitulo: '&amp; un próspero Año <span class="n">N</span>uevo',
+  mensaje:   'Gracias por elegirme y confiar en mí este año.<br>Que estas fiestas estén llenas de amor<br>y que el 2027 llegue lleno de luz.',
+  firma:     'Con cariño, Lydia',
+  instagram: '@lydia.pmu',
+  duracion:  14
+};
+document.querySelectorAll('[data-f]').forEach(el => el.innerHTML = CONFIG[el.dataset.f]);
+const stage=document.getElementById('stage');
+function fit(){ const s=Math.min(innerWidth/1080, innerHeight/1920); stage.style.transform=`scale(${s})`; }
+addEventListener('resize',fit); fit();
+if (location.search.includes('clean')) document.getElementById('controls').remove();
+
+Fiestas3D.init(document.getElementById('gl'), CONFIG.anio);
+
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), seg=(t,a,b)=>clamp((t-a)/(b-a)), out=x=>1-Math.pow(1-x,3);
+/* luces de fondo */
+let sd=7; const r=()=>(sd=(sd*9301+49297)%233280)/233280;
+const bokehs=[...Array(26)].map(()=>{const d=document.createElement('div');d.className='bokeh';const z=8+r()*40;
+  Object.assign(d.style,{left:r()*1080+'px',top:r()*1920+'px',width:z+'px',height:z+'px'});
+  document.getElementById('bokehs').appendChild(d);return {d,o:.08+r()*.35,sp:.3+r(),ph:r()*6};});
+/* destellos sobre los números */
+const glints=[[300,760,4.2],[590,720,5.3],[800,830,6.6],[440,860,7.7],[700,760,8.9],[350,720,10.2],[810,730,11.3]].map(([x,y,t0])=>{
+  const g=document.createElement('div');g.className='glint';g.style.left=x+'px';g.style.top=y+'px';document.getElementById('glints').appendChild(g);return {g,t0};});
+const texts=[...document.querySelectorAll('.t')];
+
+function render(t){
+  Fiestas3D.render(t);
+  texts.forEach((el,i)=>{ const k=out(seg(t, (i===0?.6:2.2) + i*.22, (i===0?1.6:3.0) + i*.22)); el.style.opacity=k; el.style.transform=`translateY(${(1-k)*24}px)`; });
+  document.getElementById('line').style.transform=`scaleX(${out(seg(t,4.4,5.4))})`;
+  glints.forEach(({g,t0})=>{const k=seg(t,t0,t0+.9),v=Math.sin(Math.PI*k);g.style.opacity=v;g.style.transform=`scale(${.4+v*.8}) rotate(${k*45}deg)`;});
+  bokehs.forEach(b=>{b.d.style.opacity=b.o*(.6+.4*Math.sin(t*b.sp+b.ph));});
+  const D=CONFIG.duracion; document.getElementById('veil').style.opacity=Math.max(1-seg(t,0,.8), seg(t,D-.7,D));
+}
+let start=performance.now(), paused=false, pausedAt=0;
+(function loop(now){ if(!paused) render(((now-start)/1000)%CONFIG.duracion); requestAnimationFrame(loop); })(start);
+const $=id=>document.getElementById(id);
+if($('replay')){ $('replay').onclick=()=>{start=performance.now();paused=false;};
+  $('pause').onclick=()=>{ if(paused){start=performance.now()-pausedAt;paused=false;$('pause').textContent='❚❚ Pausa';} else {pausedAt=performance.now()-start;paused=true;$('pause').textContent='▶ Seguir';} }; }
+window.renderAt=t=>{paused=true;render(t);};
+</script>
+</body>
+</html>
