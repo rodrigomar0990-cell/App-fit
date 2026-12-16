@@ -36,7 +36,7 @@
   #envBack{background:linear-gradient(180deg,#0d0c0b,#1b1916);border-radius:10px;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 60px rgba(201,164,92,.10)}
   /* forro interior dorado, como los sobres de lujo */
   #envBack::before{content:"";position:absolute;left:18px;right:18px;top:16px;height:62%;border-radius:4px;
-    background:repeating-linear-gradient(45deg,rgba(0,0,0,.10) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(0,0,0,.10) 0 2px,transparent 2px 14px),
+    background:linear-gradient(115deg,rgba(255,240,200,0) 30%,rgba(255,240,200,.22) 48%,rgba(255,240,200,0) 66%),
                linear-gradient(180deg,#5c4520 0%,#b48f4b 45%,#7a5c2a 100%)}
   #envBack::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 35%)}
   #envFront{background:linear-gradient(170deg,#1e1d1b 0%,#0c0c0c 100%);border-radius:0 0 10px 10px;
@@ -51,7 +51,7 @@
   #flap .edge{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--gold-grad);transform:translateY(3px)}
   #flap .back{background:linear-gradient(0deg,#141311,#1d1b18);transform:rotateX(180deg);clip-path:polygon(50% 0,100% 100%,0 100%)}
   #flap .back::before{content:"";position:absolute;inset:0;clip-path:polygon(50% 12%,96% 100%,4% 100%);
-    background:repeating-linear-gradient(45deg,rgba(0,0,0,.10) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(0,0,0,.10) 0 2px,transparent 2px 14px),
+    background:linear-gradient(115deg,rgba(255,240,200,0) 30%,rgba(255,240,200,.22) 48%,rgba(255,240,200,0) 66%),
                linear-gradient(0deg,#b48f4b 0%,#8a6a32 60%,#5c4520 100%)}
   #flap .shadeF,#flap .shadeB{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
   #pocketShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,0) 45%);opacity:0;pointer-events:none}
